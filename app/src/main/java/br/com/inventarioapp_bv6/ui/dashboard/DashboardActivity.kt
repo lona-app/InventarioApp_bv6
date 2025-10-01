@@ -4,14 +4,13 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity // <-- IMPORT NECESSÁRIO
+import androidx.appcompat.app.AppCompatActivity
 import br.com.inventarioapp_bv6.data.model.UserProfile
 import br.com.inventarioapp_bv6.databinding.ActivityDashboardBinding
 import br.com.inventarioapp_bv6.ui.auth.LoginActivity
-import br.com.inventarioapp_bv6.ui.users.UserListActivity
+import br.com.inventarioapp_bv6.ui.users.UserListActivity // <-- IMPORT LIGADO
 import java.util.Locale
 
-// CORREÇÃO: Adicionando : AppCompatActivity()
 class DashboardActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityDashboardBinding
@@ -59,8 +58,8 @@ class DashboardActivity : AppCompatActivity() {
 
         binding.buttonUsuarios.setOnClickListener {
             if (userProfile == UserProfile.ADMINISTRADOR || userProfile == UserProfile.COORDENADOR) {
-                // Este botão só será ligado na Etapa 5
-                Toast.makeText(this, "Módulo Usuários em construção...", Toast.LENGTH_SHORT).show()
+                // LIGAÇÃO FINAL: Navega para a lista de Usuários
+                startActivity(Intent(this, UserListActivity::class.java))
             } else {
                 Toast.makeText(this, "Permissão Negada.", Toast.LENGTH_SHORT).show()
             }
